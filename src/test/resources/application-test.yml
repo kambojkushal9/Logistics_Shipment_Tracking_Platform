@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  cache:
+    type: none
+
+app:
+  jwt:
+    secret: dGVzdC1zZWNyZXQta2V5LWZvci1sb2dpc3RpY3MtcGxhdGZvcm0tdGVzdGluZy1vbmx5LXBsZWFzZQ==
+    expiration-ms: 86400000
+  delay-detection:
+    cron: "0 0 0 31 2 *"
+    threshold-hours: 48
+
+logging:
+  level:
+    root: WARN

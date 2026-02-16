@@ -1,0 +1,52 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: logistics-platform
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/logistics_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 300000
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:YTJkNGY4ZjJhMzk0NTY3ODkwYWJjZGVmMDEyMzQ1Njc4OTBhYmNkZWYwMTIzNDU2Nzg5MGFiY2RlZjAxMjM0}
+    expiration-ms: 86400000
+
+  delay-detection:
+    cron: "0 */15 * * * *"
+    threshold-hours: ${DELAY_THRESHOLD_HOURS:48}
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+logging:
+  level:
+    com.logistics.platform: INFO
+    org.springframework.security: WARN
